@@ -2,6 +2,9 @@
 
 If you have questions or are interested in contributing, consider asking in the [GC/Wii Decompilation Discord](https://discord.gg/hKx3FJJgrV) in the `#kirbys-epic-yarn` channel.
 
+> [!WARNING]
+> This decompilation, and all research and reverse engineering done to support it, is done **entirely by humans.** AI contributions **will be rejected.**
+
 Sections:
 
 - [Resources](#resources)
