@@ -10,7 +10,7 @@
 A work-in-progress decompilation of Kirby's Epic Yarn.
 
 > [!IMPORTANT]
-> This decompilation is explicitly and unabmiguously for **research purposes only.** The goal **has never been and never will be** to create ports or recompilations. Such projects are neither endorsed by nor affiliated with this one.
+> This decompilation is explicitly and unambiguously for **research purposes only.** The goal **has never been and never will be** to create ports or recompilations. Such projects are neither endorsed by nor affiliated with this one.
 
 This repository does **not** contain any game assets or assembly whatsoever. An existing copy of the game is required.
 
