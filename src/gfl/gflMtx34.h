@@ -107,6 +107,10 @@ public:
 
     /* Inlines */
 
+    inline void identity() {
+        PSMTXIdentity(*this);
+    }
+
     operator nw4r::math::MTX34&() {
         return *this;
     }
@@ -116,9 +120,12 @@ public:
     }
 
     void SetTranslation(const gfl::Vec3& rSrc) {
-        mtx[0][3] = rSrc.x;
-        mtx[1][3] = rSrc.y;
-        mtx[2][3] = rSrc.z;
+        f32 z = rSrc.z;
+        f32 y = rSrc.y;
+        f32 x = rSrc.x;
+        mtx[0][3] = x;
+        mtx[1][3] = y;
+        mtx[2][3] = z;
     }
 
     inline gfl::Vec3 GetTranslation() const {

@@ -24,7 +24,7 @@ public:
     /* Gimmick */
     void Update();
 private:
-    u32 mFullSortSceneIndex; // @ 0x130
+    FullSortScene::SceneID mSceneID; // @ 0x130
     f32 mZOrder3; // @ 0x134
     f32 mZOrder4; // @ 0x138
     gfl::Pointer<NwAnmCtrl> mAnimCtrl; // @ 0x13C

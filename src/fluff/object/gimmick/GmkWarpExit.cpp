@@ -16,7 +16,7 @@ GmkWarpExit::GmkWarpExit(GimmickBuildInfo* buildInfo)
     , mFbMokoMoko(nullptr)
 {
     u32 index = buildInfo->GetIntParam(GmkWarpExit::eParameter_SceneIndex) + 5;
-    mFullSortSceneIndex = index;
+    mSceneID = static_cast<FullSortScene::SceneID>(index);
     mZOrder3 = FullSortSceneUtil::GetZOrder(index, 3);
     mZOrder4 = FullSortSceneUtil::GetZOrder(index, 4);
     mPosition.z = mZOrder4;
@@ -29,7 +29,7 @@ GmkWarpExit::GmkWarpExit(GimmickBuildInfo* buildInfo)
     mAnimCtrl.Create(animCtrl);
     animCtrl = mAnimCtrl.Get();
 
-    FullSortScene* scene = Stage::Instance()->GetSceneByID(mFullSortSceneIndex);
+    FullSortScene* scene = Stage::Instance()->GetSceneByID(mSceneID);
     animCtrl->SetFullSortSceneModelWrapper(scene, 0x204);
     mAnimCtrl->mScnMdlWrapper->SetMatrix_thunk(mMatrix);
     mAnimCtrl->mScnMdlWrapper->SetUpdateRate(5.0f);
@@ -37,7 +37,7 @@ GmkWarpExit::GmkWarpExit(GimmickBuildInfo* buildInfo)
     gfl::ScnMdlWrapper* modelWrapper = mAnimCtrl->mScnMdlWrapper;
 
     // note to self; this calls a thunk to the version of operator new seen above
-    FbMokoMoko* fbMokoMoko = ::new (gfl::eHeapID_Work) FbMokoMoko(mZOrder3, 10.0f, 10.0f, "GmkWarpExit", modelWrapper, mFullSortSceneIndex, exit_B_MT, exit_F_MT);
+    FbMokoMoko* fbMokoMoko = ::new (gfl::eHeapID_Work) FbMokoMoko("GmkWarpExit", modelWrapper, mSceneID, exit_B_MT, exit_F_MT, mZOrder3, 10.0f, 10.0f);
     mFbMokoMoko.Create(fbMokoMoko);
     fbMokoMoko = mFbMokoMoko.Get();
 

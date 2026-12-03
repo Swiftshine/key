@@ -3,6 +3,7 @@
 
 #include <string>
 
+#include <gfl/gflColor.h>
 #include <gfl/gflCustomRenderObj.h>
 #include <gfl/gflResFileInfo.h>
 #include <gfl/gflVec2.h>
@@ -43,12 +44,19 @@ private:
 // @note Size: `0x154`
 class FbMokoMoko : public gfl::CustomRenderObj {
 public:
-    FbMokoMoko(f32, f32, f32, const char*, gfl::ScnMdlWrapper*, u32, const char*, const char*);
+    FbMokoMoko(const char* pName, gfl::ScnMdlWrapper* pModelWrapper, FullSortScene::SceneID sceneID, const char* pBeginAnimName, const char* pEndAnimName, f32 zPos, f32 xPos, f32 yPos);
     virtual ~FbMokoMoko();
 
     /* Class Methods */
 
-    void UpdateMatrix(nw4r::math::VEC2 const &);
+    void UpdateMatrix(const nw4r::math::VEC2& translation);
+    void Reset(FullSortScene::SceneID sceneID, f32 zPos);
+    void PlayAnimation();
+    void DrawXlu_();
+    void CopyFramebuffer(void* pOut, bool arg2, const gfl::Color& rColor);
+    void InitTexObj(f32 arg1, f32 arg2, f32 arg3, f32 arg4);
+
+    void DrawXlu() override;
 
     const gfl::Vec3 getTranslation() const {
         return mTranslation;
@@ -70,9 +78,10 @@ private:
     /* 0x110 */ void* mImageBuffer;
     /* 0x114 */ gfl::Vec3 mTranslation;
     /* 0x120 */ gfl::Vec2 mPosition;
-    /* 0x12C */ std::string mStartAnimName;
+    /* 0x128 */ FullSortScene::SceneID mSceneID;
+    /* 0x12C */ std::string mBeginAnimName;
     /* 0x138 */ std::string mEndAnimName;
-    /* 0x144 */ gfl::Pointer<placeholder_t> m_144;
+    /* 0x144 */ DummyPointer_C m_144;
     /* 0x148 */ MokoMokoMdl* mMokoMokoMdl;
     /* 0x14C */ gfl::ScnMdlWrapper* mScnMdlWrapper;
     /* 0x150 */ bool mIsAnimPlaying;
